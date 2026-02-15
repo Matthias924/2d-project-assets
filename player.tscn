@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c1sx7bic4uhdj"]
+
+[ext_resource type="PackedScene" uid="uid://pbmyh1qru7p" path="res://characters/happy_boo/happy_boo.tscn" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://yh2ao5or56lq" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="PackedScene" uid="uid://eugi4rte6e8v" path="res://pistol.tscn" id="3_i3pqv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
+radius = 39.115215
+
+[node name="Player" type="CharacterBody2D" unique_id=841574288]
+script = ExtResource("1_onrkg")
+
+[node name="HappyBoo" parent="." unique_id=532960998 instance=ExtResource("1_4flbx")]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1958124810]
+position = Vector2(-1, 0)
+shape = SubResource("CircleShape2D_onrkg")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=392493889]
+position = Vector2(-1, 0)
+
+[node name="Gun" parent="." unique_id=514018289 instance=ExtResource("3_i3pqv")]
+position = Vector2(3, -31)
