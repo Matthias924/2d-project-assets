@@ -1,5 +1,5 @@
 63f7b34db8d8cdea90c76aacccf841ec
-::res://::1771163067
+::res://::1771248379
 bullet.gd::GDScript::5143679735126824684::1771004973::0::1::::<>Area2D<><>0<>0<><>::
 bullet.tscn::PackedScene::4510038469915135496::1771004973::0::1::::<><><>0<>0<><>::uid://dftkbqwsfd68r::::res://pistol/projectile.png<>uid://cfjvwhypwf5h5::::res://bullet.gd
 default_bus_layout.tres::AudioBusLayout::6564268947468103023::1740512783::0::1::::<><><>0<>0<><>::
@@ -37,7 +37,6 @@ slime_body.png::CompressedTexture2D::8645940357922743702::1740512783::1770982973
 slime_body_hurt.png::CompressedTexture2D::3723476765009385039::1740512783::1770982973::1::::<><><>0<>0<>e6e64a8ad38dfdd103f291be1b2f909e<>res://.godot/imported/slime_body_hurt.png-3f38b75e5ebee1f99a984b348a7e7f8b.ctex::
 slime_face.png::CompressedTexture2D::6595643196702037820::1740512783::1770982973::1::::<><><>0<>0<>295e0b177e30a68e666c8dbeb88fc227<>res://.godot/imported/slime_face.png-561a1f87b138570340118953f07aab21.ctex::
 slime_hurt_eyes.png::CompressedTexture2D::4791010527445338927::1740512783::1770982973::1::::<><><>0<>0<>ae8d21bff9037f535f86bd4e37c2edc1<>res://.godot/imported/slime_hurt_eyes.png-711256b4a2a47dcea723d274f00b4628.ctex::
-::res://Godot-1-Game/::1771070880
 ::res://pistol/::1770982973
 pistol.png::CompressedTexture2D::6081771334990092076::1740512783::1770982973::1::::<><><>0<>0<>b85f4b3ee628cbc6450821901f9243a7<>res://.godot/imported/pistol.png-ccb9a9487ce225cdf094ad33c19c2ede.ctex::
 projectile.png::CompressedTexture2D::7550039277502144023::1740512783::1770982973::1::::<><><>0<>0<>b35a20476da45fbc63c10ec1958f5ef1<>res://.godot/imported/projectile.png-e03ae856d530df914009475206433400.ctex::

@@ -1,5 +1,8 @@
 extends Node2D
 
+var health = 3
+
+
 
 func play_walk():
 	%AnimationPlayer.play("walk")

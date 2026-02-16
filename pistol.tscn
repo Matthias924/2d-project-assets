@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://cswb5do8rrj7q" path="res://pistol/pistol.png" id="1_08c3m"]
 [ext_resource type="Script" uid="uid://my2k2vy8f8w4" path="res://pistol.gd" id="1_bttkv"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_bttkv"]
-radius = 397.6091
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bttkv"]
+size = Vector2(2554, 1368)
 
 [node name="Gun" type="Area2D" unique_id=514018289]
 collision_layer = 0
@@ -12,7 +12,7 @@ collision_mask = 2
 script = ExtResource("1_bttkv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=613779053]
-shape = SubResource("CircleShape2D_bttkv")
+shape = SubResource("RectangleShape2D_bttkv")
 
 [node name="PistolPivot" type="Marker2D" parent="." unique_id=1403942499]
 
@@ -24,3 +24,9 @@ texture = ExtResource("1_08c3m")
 [node name="ShootingPoint" type="Marker2D" parent="PistolPivot/Pistol" unique_id=84485309]
 unique_name_in_owner = true
 position = Vector2(26.562504, -10.937501)
+
+[node name="Timer" type="Timer" parent="." unique_id=627878112]
+wait_time = 0.3
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,12 @@
+res://pistol.tscn
+res://pistol.gd
+res://bullet.tscn
+res://bullet.gd
+res://mob.tscn
+res://characters/slime/slime.gd
+res://mob.gd
+res://game.tscn
+res://player.gd
+res://player.tscn
+res://progress_bar.gd
+res://game.gd
