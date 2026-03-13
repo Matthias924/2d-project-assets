@@ -1,60 +1,105 @@
 [gd_scene format=3 uid="uid://c1sx7bic4uhdj"]
 
-[ext_resource type="PackedScene" uid="uid://pbmyh1qru7p" path="res://characters/happy_boo/happy_boo.tscn" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://yh2ao5or56lq" path="res://player.gd" id="1_onrkg"]
-[ext_resource type="PackedScene" uid="uid://eugi4rte6e8v" path="res://pistol.tscn" id="3_i3pqv"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
-radius = 39.115215
+[ext_resource type="Texture2D" uid="uid://p13tv3k0fdyj" path="res://assets/frames/knight_f_idle_anim_f0.png" id="4_nvl01"]
+[ext_resource type="Texture2D" uid="uid://bn5etsmnuecxq" path="res://assets/frames/knight_f_idle_anim_f1.png" id="5_ivps1"]
+[ext_resource type="Texture2D" uid="uid://coul03uh3dmf4" path="res://assets/frames/knight_f_idle_anim_f2.png" id="6_urp6f"]
+[ext_resource type="Texture2D" uid="uid://vs3vm2ol2cw5" path="res://assets/frames/knight_f_idle_anim_f3.png" id="7_bwjto"]
+[ext_resource type="Texture2D" uid="uid://mpm6pibkiy7k" path="res://assets/frames/knight_f_run_anim_f0.png" id="8_606se"]
+[ext_resource type="Texture2D" uid="uid://cw84075mx61bf" path="res://assets/frames/knight_f_run_anim_f1.png" id="9_u1c27"]
+[ext_resource type="Texture2D" uid="uid://cqqgam3dm1sfh" path="res://assets/frames/knight_f_run_anim_f2.png" id="10_op7ga"]
+[ext_resource type="Texture2D" uid="uid://cjfmgums1emcm" path="res://assets/frames/knight_f_run_anim_f3.png" id="11_q13i1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_i3pqv"]
-radius = 46.043457
+radius = 7.071068
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i3pqv"]
+bg_color = Color(0.28235295, 0.23137255, 0.22745098, 1)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hqtel"]
-bg_color = Color(1.5191269e-07, 0.16970426, 0.010382838, 1)
+bg_color = Color(0.23921569, 0.4509804, 0.30980393, 1)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_cjk0w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_nvl01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ivps1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_urp6f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_bwjto")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_606se")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_u1c27")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_op7ga")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_q13i1")
+}],
+"loop": true,
+"name": &"run_right",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
+radius = 7.0
+
 [node name="Player" type="CharacterBody2D" unique_id=841574288]
 script = ExtResource("1_onrkg")
 
-[node name="HappyBoo" parent="." unique_id=532960998 instance=ExtResource("1_4flbx")]
-unique_name_in_owner = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1958124810]
+[node name="Camera2D2" type="Camera2D" parent="." unique_id=427556116]
 position = Vector2(-1, 0)
-shape = SubResource("CircleShape2D_onrkg")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=392493889]
-position = Vector2(-1, 0)
-
-[node name="Gun" parent="." unique_id=514018289 instance=ExtResource("3_i3pqv")]
-position = Vector2(3, -31)
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=2064043130]
 unique_name_in_owner = true
 collision_layer = 0
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=604075158]
+[node name="HurtBoxCollision" type="CollisionShape2D" parent="HurtBox" unique_id=604075158]
+position = Vector2(0, -7)
 shape = SubResource("CircleShape2D_i3pqv")
 debug_color = Color(0.59767383, 0.19380748, 0.33926988, 0.41960785)
 
 [node name="Healthbar" type="ProgressBar" parent="." unique_id=1544529261]
 unique_name_in_owner = true
-offset_left = -58.0
-offset_top = -129.0
-offset_right = 60.0
-offset_bottom = -114.0
+offset_left = -11.0
+offset_top = -29.0
+offset_right = 11.0
+offset_bottom = -26.0
 theme_override_styles/background = SubResource("StyleBoxFlat_i3pqv")
 theme_override_styles/fill = SubResource("StyleBoxFlat_hqtel")
 value = 100.0
 show_percentage = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1262045264]
+position = Vector2(0, -14)
+sprite_frames = SubResource("SpriteFrames_cjk0w")
+animation = &"run_right"
+autoplay = "idle"
+
+[node name="PlayerCollision" type="CollisionShape2D" parent="." unique_id=1958124810]
+position = Vector2(0, -7)
+shape = SubResource("CircleShape2D_onrkg")

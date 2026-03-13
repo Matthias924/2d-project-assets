@@ -1,19 +1,67 @@
 [gd_scene format=3 uid="uid://y38gte5o0xf8"]
 
-[ext_resource type="PackedScene" uid="uid://ogik4s70pgwl" path="res://characters/slime/slime.tscn" id="1_dy6sc"]
 [ext_resource type="Script" uid="uid://d07l5xwryn2cx" path="res://mob.gd" id="1_nokgg"]
+[ext_resource type="Texture2D" uid="uid://cpo2r53vyllyw" path="res://assets/frames/goblin_idle_anim_f0.png" id="2_ieysi"]
+[ext_resource type="Texture2D" uid="uid://2vmf4h50lkjt" path="res://assets/frames/goblin_idle_anim_f1.png" id="3_cixyi"]
+[ext_resource type="Texture2D" uid="uid://b7i8rwg0yhiof" path="res://assets/frames/goblin_idle_anim_f2.png" id="4_7ulmv"]
+[ext_resource type="Texture2D" uid="uid://74chlm6dfqyl" path="res://assets/frames/goblin_idle_anim_f3.png" id="5_pcqmr"]
+[ext_resource type="Texture2D" uid="uid://b1wm5qdjo1mka" path="res://assets/frames/goblin_run_anim_f0.png" id="6_jbnni"]
+[ext_resource type="Texture2D" uid="uid://bt8kpxov0uxsh" path="res://assets/frames/goblin_run_anim_f1.png" id="7_yscv0"]
+[ext_resource type="Texture2D" uid="uid://dx5xqkqwwpyrj" path="res://assets/frames/goblin_run_anim_f2.png" id="8_eqsov"]
+[ext_resource type="Texture2D" uid="uid://cq7vlurs1mgql" path="res://assets/frames/goblin_run_anim_f3.png" id="9_wvrms"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h0ign"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ieysi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_cixyi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_7ulmv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_pcqmr")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_jbnni")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_yscv0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_eqsov")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_wvrms")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nokgg"]
-radius = 44.181442
+radius = 5.0
 
 [node name="Mob" type="CharacterBody2D" unique_id=1228368060]
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_nokgg")
+ENEMY_SPEED = 150.0
 
-[node name="Slime" parent="." unique_id=1241546908 instance=ExtResource("1_dy6sc")]
-unique_name_in_owner = true
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1065448466]
+position = Vector2(0, -8)
+sprite_frames = SubResource("SpriteFrames_h0ign")
+animation = &"run"
+frame_progress = 0.8225096
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=989440216]
-position = Vector2(1, -24)
+position = Vector2(0, -5)
 shape = SubResource("CircleShape2D_nokgg")

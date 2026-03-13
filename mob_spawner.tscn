@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://f4dfudtp8gci"]
+
+[ext_resource type="Script" uid="uid://chjn1odbhsiqv" path="res://mob_spawner.gd" id="1_fir6i"]
+[ext_resource type="Texture2D" uid="uid://b8yy0aqd8jug4" path="res://assets/mob_spawner.png" id="2_d851q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d851q"]
+size = Vector2(16, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_npa0u"]
+atlas = ExtResource("2_d851q")
+region = Rect2(0, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wdcqo"]
+atlas = ExtResource("2_d851q")
+region = Rect2(16, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bfffl"]
+atlas = ExtResource("2_d851q")
+region = Rect2(0, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rusxh"]
+atlas = ExtResource("2_d851q")
+region = Rect2(32, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r1j5p"]
+atlas = ExtResource("2_d851q")
+region = Rect2(48, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rynkl"]
+atlas = ExtResource("2_d851q")
+region = Rect2(64, 0, 16, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qpqix"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_npa0u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wdcqo")
+}],
+"loop": true,
+"name": &"active",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bfffl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rusxh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r1j5p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rynkl")
+}],
+"loop": false,
+"name": &"kill",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_npa0u"]
+size = Vector2(14, 21)
+
+[sub_resource type="Curve2D" id="Curve2D_d851q"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -17, -19, 0, 0, 0, 0, 29, -18, 0, 0, 0, 0, 28, 23, 0, 0, 0, 0, -18, 23, 0, 0, 0, 0, -17, -19)
+}
+point_count = 5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d851q"]
+radius = 121.20231
+
+[node name="MobSpawner" type="StaticBody2D" unique_id=825162965]
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_fir6i")
+spawn_intervall = null
+spawn_amount = 5
+mob_speed = null
+mob_damage = null
+
+[node name="Kill_by_contact" type="Area2D" parent="." unique_id=142882493]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Kill_by_contact" unique_id=275791302]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_d851q")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1893480402]
+sprite_frames = SubResource("SpriteFrames_qpqix")
+animation = &"active"
+autoplay = "active"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1093442005]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_npa0u")
+debug_color = Color(0.8473674, 0.1768435, 0.8114325, 0.41960785)
+
+[node name="Spawn_Circle" type="Path2D" parent="." unique_id=639175281]
+position = Vector2(-4.297873, -1.4523793)
+scale = Vector2(0.8723404, 0.9761905)
+curve = SubResource("Curve2D_d851q")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Spawn_Circle" unique_id=1361474543]
+unique_name_in_owner = true
+position = Vector2(-17, -19)
+rotation = 0.021735707
+
+[node name="Timer" type="Timer" parent="." unique_id=1029642852]
+wait_time = 4.0
+
+[node name="MobTrigger" type="Area2D" parent="." unique_id=178981147]
+collision_layer = 0
+
+[node name="MobTrigger_coll" type="CollisionShape2D" parent="MobTrigger" unique_id=1085520044]
+shape = SubResource("CircleShape2D_d851q")
+
+[connection signal="body_entered" from="Kill_by_contact" to="." method="_on_kill_by_contact_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="MobTrigger" to="." method="_on_mob_trigger_body_entered"]

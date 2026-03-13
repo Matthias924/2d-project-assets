@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://d4a2j7my33u2n"]
+
+[ext_resource type="Script" uid="uid://c24jnto883gk8" path="res://weapon.gd" id="1_0v6i7"]
+[ext_resource type="Texture2D" uid="uid://brbtg0okp8b8d" path="res://assets/weapon/working on weapons/cleave.png" id="2_0v6i7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_646vd"]
+radius = 413.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bvtvd"]
+atlas = ExtResource("2_0v6i7")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pd2gy"]
+atlas = ExtResource("2_0v6i7")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hd4dq"]
+atlas = ExtResource("2_0v6i7")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e0utc"]
+atlas = ExtResource("2_0v6i7")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3fy1u"]
+animations = [{
+"frames": [{
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_bvtvd")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_pd2gy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hd4dq")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_e0utc")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_bvtvd")
+}],
+"loop": false,
+"name": &"shoot",
+"speed": 10.0
+}]
+
+[node name="Weapon" type="Area2D" unique_id=514018289]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_0v6i7")
+weapon_name = "cleave"
+speed = 400
+range = 300
+equiped = true
+
+[node name="Area2D CollisionWeaponAim" type="CollisionShape2D" parent="." unique_id=613779053]
+shape = SubResource("CircleShape2D_646vd")
+debug_color = Color(0.16686374, 0.5164173, 0.99999994, 0.41960785)
+
+[node name="WeaponPivot" type="Marker2D" parent="." unique_id=1403942499]
+unique_name_in_owner = true
+position = Vector2(0, -7)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="WeaponPivot" unique_id=459165162]
+position = Vector2(24, -5)
+sprite_frames = SubResource("SpriteFrames_3fy1u")
+animation = &"shoot"
+
+[node name="Bulletstartingpoint" type="Marker2D" parent="WeaponPivot/AnimatedSprite2D" unique_id=1320290967]
+unique_name_in_owner = true
+
+[node name="Timer" type="Timer" parent="." unique_id=627878112]
+wait_time = 0.1
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
