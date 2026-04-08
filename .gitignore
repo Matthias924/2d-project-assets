@@ -1,11 +1,50 @@
-# Godot-specific ignores
-.import/
-export.cfg
-export_presets.cfg
+# =========================
+# Godot Engine
+# =========================
 
-# Imported translations (automatically generated from CSV files)
+# Import/cache folders
+.import/
+.godot/
+.export/
+
+# Export configs (optional ignorieren, wenn du sie nicht teilen willst)
+# export.cfg
+# export_presets.cfg
+
+# Imported assets
+*.import
 *.translation
 
-# Mono-specific ignores
+# Temporary / cache files
+*.tmp
+
+# =========================
+# Mono / C#
+# =========================
+
 .mono/
 data_*/
+
+# Build output
+bin/
+obj/
+
+# =========================
+# IDEs / Editors
+# =========================
+
+.vscode/
+.idea/
+
+# =========================
+# OS files
+# =========================
+
+.DS_Store
+Thumbs.db
+
+# =========================
+# Logs
+# =========================
+
+*.log
