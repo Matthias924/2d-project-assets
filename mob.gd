@@ -8,8 +8,15 @@ extends CharacterBody2D
 var health : float = 20
 var income_damage
 
-@export var ENEMY_SPEED = 300.0
+signal mob_death
 
+@export var ENEMY_SPEED : float
+
+var is_pushed := false
+var current_offset := Vector2.ZERO  
+var direction := Vector2.ZERO
+var offset_timer := 0.0
+var target_offset := Vector2.ZERO
 #@onready brauche ich weil der Player erst instasiert wird, nachdem dieses script hier gelaufen ist 
 #kann auch geschrieben werden als 
 
@@ -25,10 +32,25 @@ func _ready() -> void:
 	pass
 
 func _physics_process(delta: float) -> void:
+	if is_pushed:
+		move_and_slide()
+		return  # nicht zum Player laufen während Schubs
+	
+	# Offset nur alle 0.5 Sekunden neu würfeln
+	offset_timer -= delta
+	if offset_timer <= 0.0:
+		offset_timer = 0.1
+#		print("neuer offset: " + str(target_offset))
+		var direction = global_position.direction_to(player.global_position)
+		var perpendicular = Vector2(-direction.y, direction.x)
+		target_offset = perpendicular * randf_range(-7.0, 7.0)
+	
 	var direction = global_position.direction_to(player.global_position)
-	#velocity ist eine methode die ich aus CharakterBody2D abrufen kann
-	velocity = direction * ENEMY_SPEED
+	current_offset = current_offset.lerp(target_offset, delta * 2.0)
+	velocity = (direction + current_offset).normalized() * ENEMY_SPEED
 	move_and_slide()
+
+
 
 #Animation für rennende mobs  
 	if velocity.x > 0.0 :
@@ -51,6 +73,7 @@ func take_damage():
 	if health == 0:
 		#bitte in der queue freisetzen, also wenn alles abgelaufen ist 
 		queue_free()
+		mob_death.emit()
 		# in den ram laden 
 #		const SMOKE_EXPOLSION = preload("res://smoke_explosion/smoke_explosion.tscn")
 		# in hiearchie anlegen

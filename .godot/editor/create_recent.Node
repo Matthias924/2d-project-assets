@@ -1,0 +1,14 @@
+CollisionShape2D
+Area2D
+Timer
+PathFollow2D
+Path2D
+StaticBody2D
+AnimatedSprite2D
+Node2D
+Node
+Label
+CanvasLayer
+Sprite2D
+Marker2D
+ResourcePreloader

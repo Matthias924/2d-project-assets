@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://ds0gm7aia0vex"]
+
+[ext_resource type="Script" uid="uid://bfjd5ciyx6ydc" path="res://door.gd" id="1_i0qxp"]
+[ext_resource type="Texture2D" uid="uid://dpnm4lur738ve" path="res://assets/frames/doors_leaf_closed.png" id="2_w80ec"]
+[ext_resource type="Texture2D" uid="uid://dhdn7gwf6nfxf" path="res://assets/frames/doors_leaf_open.png" id="3_sr6fs"]
+[ext_resource type="Texture2D" uid="uid://dlbayswgxejj8" path="res://assets/frames/doors_frame_left.png" id="4_xqlv7"]
+[ext_resource type="Texture2D" uid="uid://bxr8sevdj1tac" path="res://assets/frames/doors_frame_right.png" id="5_kqko6"]
+[ext_resource type="Texture2D" uid="uid://p5ohncnb4tvo" path="res://assets/frames/doors_frame_top.png" id="6_npfxw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_24eas"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_w80ec")
+}],
+"loop": false,
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_sr6fs")
+}],
+"loop": false,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4xadh"]
+radius = 22.022715
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_quvdd"]
+size = Vector2(71.25, 20)
+
+[node name="Door" type="StaticBody2D" unique_id=2130983693]
+y_sort_enabled = true
+collision_layer = 8
+collision_mask = 7
+script = ExtResource("1_i0qxp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=680570331]
+position = Vector2(0, -16)
+sprite_frames = SubResource("SpriteFrames_24eas")
+animation = &"open"
+
+[node name="DoorLeft" type="Sprite2D" parent="." unique_id=216915269]
+position = Vector2(-24, -16)
+texture = ExtResource("4_xqlv7")
+
+[node name="DoorRight" type="Sprite2D" parent="." unique_id=530298223]
+position = Vector2(23, -16)
+texture = ExtResource("5_kqko6")
+
+[node name="DoorTop" type="Sprite2D" parent="." unique_id=1847780936]
+position = Vector2(0, -40)
+texture = ExtResource("6_npfxw")
+
+[node name="CollisionClosed" type="CollisionShape2D" parent="." unique_id=1884158506]
+position = Vector2(0, -17)
+shape = SubResource("CircleShape2D_4xadh")
+disabled = true
+
+[node name="CollisionOpenLeft" type="CollisionPolygon2D" parent="." unique_id=1445511864]
+polygon = PackedVector2Array(-32, 0, -32, -20, -20, -20, -20, -24, -9, -24, -9, 0)
+
+[node name="CollisionOpenRight" type="CollisionPolygon2D" parent="." unique_id=1986200739]
+polygon = PackedVector2Array(31, 0, 31, -20, 19, -20, 19, -25, 13, -25, 13, 0)
+
+[node name="DoorTrigger" type="Area2D" parent="." unique_id=878995170]
+
+[node name="CollisionDoorTrigger" type="CollisionShape2D" parent="DoorTrigger" unique_id=980179063]
+position = Vector2(0, 71)
+shape = SubResource("RectangleShape2D_quvdd")
+debug_color = Color(0.9796178, 0, 0.39043656, 0.41960785)
+
+[connection signal="body_entered" from="DoorTrigger" to="." method="_on_door_trigger_body_entered"]

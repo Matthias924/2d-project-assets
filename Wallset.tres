@@ -13,7 +13,7 @@ texture_region_size = Vector2i(16, 32)
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-2.88688, -13.021667, 2.886879, -13.144512, 3.0097256, 8, -2.886879, 8)
 0:1/0 = 0
 0:1/0/texture_origin = Vector2i(0, 8)
-0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3.0097237, -8, 2.886879, -8, 3.0097256, 8, -2.886879, 8)
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 3.0097237, -8, -2.886879, 8, -3.0097256, 8, 2.886879)
 0:2/0 = 0
 0:2/0/texture_origin = Vector2i(0, 8)
 0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3.0097237, -8, 2.886879, -8, 3.0097256, 8, -2.886879, 8)
@@ -178,6 +178,7 @@ texture_region_size = Vector2i(16, 32)
 15:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 6.130167, -2.7982025, 9.106289, 2.927599, 9.009241, 8, 5.7743263, 8, 3.0457668, 6.24382, 1.1167812, 5.837719, -8, -5.9392395, -8, -6.24382, 0.9644928, -8, 1.9797478)
 
 [resource]
-physics_layer_0/collision_layer = 1
+physics_layer_0/collision_layer = 8
+physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_j5wjh")
 pattern_0 = SubResource("TileMapPattern_eow3j")

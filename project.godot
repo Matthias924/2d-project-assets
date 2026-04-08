@@ -85,11 +85,8 @@ config/icon="res://icon.png"
 
 [display]
 
-window/size/viewport_width=640
-window/size/viewport_height=360
-window/size/window_width_override=1280
-window/size/window_height_override=720
 window/stretch/mode="canvas_items"
+window/stretch/scale=2.5
 window/stretch/scale_mode="integer"
 
 [dotnet]

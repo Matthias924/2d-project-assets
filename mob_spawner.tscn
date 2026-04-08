@@ -71,19 +71,17 @@ _data = {
 point_count = 5
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_d851q"]
-radius = 121.20231
+radius = 172.04651
 
 [node name="MobSpawner" type="StaticBody2D" unique_id=825162965]
-collision_layer = 0
-collision_mask = 3
+collision_layer = 8
+collision_mask = 7
 script = ExtResource("1_fir6i")
-spawn_intervall = null
+spawn_intervall = 3
 spawn_amount = 5
-mob_speed = null
-mob_damage = null
 
 [node name="Kill_by_contact" type="Area2D" parent="." unique_id=142882493]
-collision_layer = 0
+collision_layer = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Kill_by_contact" unique_id=275791302]
 position = Vector2(0, 0.5)
@@ -100,8 +98,8 @@ shape = SubResource("RectangleShape2D_npa0u")
 debug_color = Color(0.8473674, 0.1768435, 0.8114325, 0.41960785)
 
 [node name="Spawn_Circle" type="Path2D" parent="." unique_id=639175281]
-position = Vector2(-4.297873, -1.4523793)
-scale = Vector2(0.8723404, 0.9761905)
+position = Vector2(-12, -4.000002)
+scale = Vector2(2.2340426, 2.2380955)
 curve = SubResource("Curve2D_d851q")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="Spawn_Circle" unique_id=1361474543]
@@ -113,11 +111,11 @@ rotation = 0.021735707
 wait_time = 4.0
 
 [node name="MobTrigger" type="Area2D" parent="." unique_id=178981147]
-collision_layer = 0
+collision_layer = 16
 
 [node name="MobTrigger_coll" type="CollisionShape2D" parent="MobTrigger" unique_id=1085520044]
 shape = SubResource("CircleShape2D_d851q")
 
-[connection signal="body_entered" from="Kill_by_contact" to="." method="_on_kill_by_contact_body_entered"]
+[connection signal="body_entered" from="Kill_by_contact" to="." method="_on_kill_by_contact_body_entered" flags=6]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="body_entered" from="MobTrigger" to="." method="_on_mob_trigger_body_entered"]

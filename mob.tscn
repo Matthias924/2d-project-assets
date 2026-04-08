@@ -48,20 +48,21 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nokgg"]
-radius = 5.0
+radius = 7.0
 
-[node name="Mob" type="CharacterBody2D" unique_id=1228368060]
-collision_layer = 2
-collision_mask = 3
+[node name="Mob" type="CharacterBody2D" unique_id=1228368060 groups=["mob"]]
+collision_layer = 4
+collision_mask = 13
 script = ExtResource("1_nokgg")
-ENEMY_SPEED = 150.0
+ENEMY_SPEED = 75.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1065448466]
-position = Vector2(0, -8)
+position = Vector2(2, -10)
+scale = Vector2(1.25, 1.25)
 sprite_frames = SubResource("SpriteFrames_h0ign")
-animation = &"run"
-frame_progress = 0.8225096
+animation = &"idle"
+frame_progress = 0.7205198
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=989440216]
-position = Vector2(0, -5)
+position = Vector2(3, -8)
 shape = SubResource("CircleShape2D_nokgg")
